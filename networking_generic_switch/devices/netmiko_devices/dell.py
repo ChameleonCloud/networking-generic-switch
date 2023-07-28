@@ -354,3 +354,17 @@ class DellPowerConnect(netmiko_devices.NetmikoSwitch):
                    r'try later'),
         re.compile(r'Port is not in Layer-2 mode'),
     )
+
+
+class DellFNIOA(netmiko_devices.NetmikoSwitch):
+    """Netmiko device driver for Dell FN I/O Aggregator switches."""
+
+    PLUG_PORT_TO_NETWORK = (
+        'interface {port}',
+        'vlan untagged {segmentation_id}'
+    )
+
+    DELETE_PORT = (
+        'interface {port}',
+        'no vlan untagged'
+    )
