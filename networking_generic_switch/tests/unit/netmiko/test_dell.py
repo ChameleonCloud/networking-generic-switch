@@ -296,6 +296,21 @@ class TestNetmikoDellOS10(test_netmiko_base.NetmikoSwitchTestBase):
              'exit']
         )
 
+    @mock.patch.object(dell.netmiko_devices.NetmikoSwitch, 'delete_port',
+                       autospec=True)
+    @mock.patch.object(dell.netmiko_devices.NetmikoSwitch,
+                       'plug_port_to_network', autospec=True)
+    def test_default_vlan_passed_to_base_driver(self, mock_plug, mock_delete):
+        """ironic's standalone switch driver passes default_vlan."""
+        switch = self._make_switch_device(
+            {'ngs_trunk_native_ports': 'ethernet1/1/7'})
+        switch.plug_port_to_network('ethernet1/1/9', 33, default_vlan=5)
+        switch.delete_port('ethernet1/1/9', 33, default_vlan=5)
+        mock_plug.assert_called_once_with(
+            switch, 'ethernet1/1/9', 33, trunk_details=None, default_vlan=5)
+        mock_delete.assert_called_once_with(
+            switch, 'ethernet1/1/9', 33, trunk_details=None, default_vlan=5)
+
     def test__format_commands(self):
         cmd_set = self.switch._format_commands(
             dell.DellOS10.ADD_NETWORK,

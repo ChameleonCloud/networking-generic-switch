@@ -238,10 +238,12 @@ class DellOS10(netmiko_devices.NetmikoSwitch):
                 error='Only protocols tcp, udp, icmp are supported.')
         return True
 
-    def plug_port_to_network(self, port, segmentation_id, trunk_details=None):
+    def plug_port_to_network(self, port, segmentation_id, trunk_details=None,
+                             default_vlan=None):
         if port not in self._get_trunk_native_ports():
             return super().plug_port_to_network(
-                port, segmentation_id, trunk_details=trunk_details)
+                port, segmentation_id, trunk_details=trunk_details,
+                default_vlan=default_vlan)
         return self._plug_port_trunk_native(port, segmentation_id)
 
     @netmiko_devices.check_output('plug port')
@@ -255,10 +257,12 @@ class DellOS10(netmiko_devices.NetmikoSwitch):
         )
         return self.send_commands_to_device(cmds)
 
-    def delete_port(self, port, segmentation_id, trunk_details=None):
+    def delete_port(self, port, segmentation_id, trunk_details=None,
+                    default_vlan=None):
         if port not in self._get_trunk_native_ports():
             return super().delete_port(
-                port, segmentation_id, trunk_details=trunk_details)
+                port, segmentation_id, trunk_details=trunk_details,
+                default_vlan=default_vlan)
         return self._delete_port_trunk_native(port, segmentation_id)
 
     @netmiko_devices.check_output('unplug port')
